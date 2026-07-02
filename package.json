@@ -1,0 +1,24 @@
+{
+  "name": "enclave",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Enclave — end-to-end encrypted, Discord-style communities. Full-stack reference implementation.",
+  "workspaces": [
+    "server",
+    "client"
+  ],
+  "scripts": {
+    "postinstall": "echo \"\\n✔ Enclave installed. Run 'npm run dev' to start the server + client.\\n\"",
+    "dev": "concurrently -n server,client -c magenta,cyan \"npm:dev:server\" \"npm:dev:client\"",
+    "dev:server": "npm --workspace server run dev",
+    "dev:client": "npm --workspace client run dev",
+    "build": "npm --workspace client run build",
+    "start": "npm --workspace server run start"
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.2"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

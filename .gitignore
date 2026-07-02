@@ -1,0 +1,10 @@
+node_modules/
+dist/
+*.log
+.env
+.DS_Store
+
+# SQLite database + WAL files (created at runtime)
+server/data/*.db
+server/data/*.db-shm
+server/data/*.db-wal

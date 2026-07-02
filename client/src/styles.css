@@ -1,0 +1,152 @@
+:root {
+  /* surfaces — cool near-black slate */
+  --abyss: #0a0c11;
+  --base: #12151f;
+  --raised: #171b28;
+  --raised-2: #1e2331;
+  --line: #262c3d;
+  --line-soft: #1c2130;
+
+  /* text */
+  --text: #e6e9f2;
+  --muted: #9aa3bd;
+  --faint: #656d86;
+
+  /* brand — indigo/violet, distinct from Discord blurple */
+  --brand: #6c72f0;
+  --brand-bright: #868bf6;
+  --brand-dim: #4c52c8;
+
+  /* semantic */
+  --enc: #34d399;        /* encrypted / verified / online — meaning, not decoration */
+  --enc-dim: #1f8f6a;
+  --ember: #f5a524;      /* ephemeral / self-destruct */
+  --danger: #f0616d;
+
+  --radius: 12px;
+  --mono: "JetBrains Mono", "SF Mono", "Fira Code", ui-monospace, SFMono-Regular,
+    Menlo, Consolas, monospace;
+  --sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto,
+    Helvetica, Arial, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+}
+body {
+  font-family: var(--sans);
+  background: var(--abyss);
+  color: var(--text);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* Encryption-related text is monospaced — a visible line between "human"
+   language and "machine" cryptography. */
+.mono {
+  font-family: var(--mono);
+  font-feature-settings: "liga" 0;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+  border: none;
+  background: none;
+  color: inherit;
+}
+input,
+textarea {
+  font-family: inherit;
+  color: inherit;
+}
+a {
+  color: var(--brand-bright);
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--line);
+  border-radius: 10px;
+  border: 2px solid transparent;
+  background-clip: content-box;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--raised-2);
+  background-clip: content-box;
+}
+
+/* focus ring */
+:focus-visible {
+  outline: 2px solid var(--brand);
+  outline-offset: 2px;
+}
+
+/* animations */
+@keyframes ec-fade {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes ec-scale {
+  from {
+    opacity: 0;
+    transform: scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes ec-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes ec-shimmer {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(100%);
+  }
+}
+@keyframes ec-pulse {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 rgba(52, 211, 153, 0.35);
+  }
+  50% {
+    box-shadow: 0 0 0 7px rgba(52, 211, 153, 0);
+  }
+}
+.ec-fade {
+  animation: ec-fade 0.3s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+.ec-scale {
+  animation: ec-scale 0.24s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+.ec-spin {
+  animation: ec-spin 0.9s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
+  }
+}
