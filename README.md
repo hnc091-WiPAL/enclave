@@ -13,7 +13,8 @@ architecture with live key exchange over WebSocket.
 
 ## Quick start
 
-**Prerequisites:** Node.js 20+ and npm.
+**Prerequisites:** Node.js 22.5+ and npm (no compilers needed — storage uses
+Node's built-in SQLite).
 
 ```bash
 # from the repo root
@@ -45,6 +46,26 @@ Then open **http://localhost:5173**.
    the 🔥 icon in the composer to send a self-destructing message.
 
 To reset everything, stop the server and delete `server/data/enclave.db`.
+
+---
+
+## Deploy (public demo)
+
+The repo ships with a `Dockerfile` and `fly.toml` for a one-container deploy:
+in production the gateway serves the built client, so a single process hosts
+the whole app.
+
+```bash
+# Fly.io (free-tier friendly)
+fly launch --copy-config --no-deploy       # create the app from fly.toml
+fly volumes create enclave_data --size 1   # persists the SQLite db
+fly secrets set ENCLAVE_SECRET=$(openssl rand -base64 48)
+fly deploy
+```
+
+Any Docker host works the same way — build the image, mount a volume at
+`/app/server/data`, and set `ENCLAVE_SECRET`. TLS is required (Web Crypto
+needs a secure context); Fly provides it automatically.
 
 ---
 
@@ -198,7 +219,8 @@ secure `ENCLAVE_SECRET` management.
 - **Client:** Vite + React 18. All cryptography in `src/crypto.js`. Private keys
   live only in memory (`src/store.jsx`); only the opaque token and username are
   persisted. Dev server proxies `/api` and `/ws` to the gateway.
-- **Server:** Node (ESM), Express, `ws`, and `better-sqlite3`. Auth is
+- **Server:** Node (ESM), Express, `ws`, and `node:sqlite` (Node's built-in
+  SQLite — zero native dependencies). Auth is
   dependency-light and built on `node:crypto` (scrypt, HKDF, HMAC). The server
   performs **no** message cryptography — it stores and relays ciphertext.
 
