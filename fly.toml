@@ -1,26 +1,27 @@
-# Fly.io config — deploy with:  fly launch --copy-config  (then: fly deploy)
-# Set the session secret once:  fly secrets set ENCLAVE_SECRET=$(openssl rand -base64 48)
-app = "enclave-demo"
-primary_region = "iad"
+# fly.toml app configuration file generated for enclave-demo on 2026-07-02T18:05:37-05:00
+#
+# See https://fly.io/docs/reference/configuration/ for information about how to use this file.
+#
+
+app = 'enclave-demo'
+primary_region = 'iad'
 
 [build]
 
 [env]
-  PORT = "8787"
+  PORT = '8787'
+
+[[mounts]]
+  source = 'enclave_data'
+  destination = '/app/server/data'
 
 [http_service]
   internal_port = 8787
   force_https = true
-  auto_stop_machines = "stop"
+  auto_stop_machines = 'stop'
   auto_start_machines = true
   min_machines_running = 0
 
-# Persist the SQLite database across deploys/restarts.
-# Create once with:  fly volumes create enclave_data --size 1
-[mounts]
-  source = "enclave_data"
-  destination = "/app/server/data"
-
 [[vm]]
-  size = "shared-cpu-1x"
-  memory = "256mb"
+  size = 'shared-cpu-1x'
+  memory = '256mb'

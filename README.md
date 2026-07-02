@@ -1,5 +1,9 @@
 # 🔐 Enclave
 
+**Live demo:** https://enclave-demo.fly.dev — register a throwaway account,
+join a server with invite code `aegis`, and click the 👁 icon to see the
+ciphertext the server stores. (Demo instance: don't put real secrets in it.)
+
 **End-to-end encrypted, Discord-style communities.** A full-stack reference
 implementation where the cryptography is real: messages are encrypted in the
 browser with the Web Crypto API, and the server only ever stores ciphertext.
